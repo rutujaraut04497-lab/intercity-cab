@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>InterCity Cab Taxi</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Arizonia&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="css/animate.css">
+
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+
+    <link rel="stylesheet" href="css/bootstrap-datepicker.css">
+    <link rel="stylesheet" href="css/jquery.timepicker.css">
+
+
+    <link rel="stylesheet" href="css/flaticon.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+    /* Base Styles */
+    .image-grid-section {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+        line-height: 1.6;
+        padding: 20px 0;
+        background-color: #f9f9f9;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 20px 0;
+        border-bottom: 2px solid #e1e1e1;
+    }
+
+    .section-header h1 {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .section-header h5 {
+        font-size: 1.2rem;
+        color: #7f8c8d;
+        font-weight: normal;
+    }
+
+    /* Temple Card Styles */
+    .temple-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        margin-bottom: 40px;
+        transition: transform 0.3s ease;
+    }
+
+    .temple-card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Image Grid Styles */
+    .image-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 200px);
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .grid-item {
+        position: relative;
+        background-size: cover;
+        background-position: center;
+        border-radius: 4px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .grid-item:hover {
+        transform: scale(1.02);
+    }
+
+    .grid-item.large {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    .image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.2);
+        transition: background 0.3s ease;
+    }
+
+    .grid-item:hover .image-overlay {
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+    /* Temple Info Styles */
+    .temple-info {
+        padding: 25px;
+    }
+
+    .info-content h2 {
+        font-size: 1.8rem;
+        color: #2c3e50;
+        margin-bottom: 15px;
+    }
+
+    .divider {
+        height: 3px;
+        width: 60px;
+        background: #e74c3c;
+        margin-bottom: 20px;
+    }
+
+    .temple-info ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .temple-info li {
+        margin-bottom: 12px;
+        padding-left: 30px;
+        position: relative;
+    }
+
+    .temple-info li i {
+        position: absolute;
+        left: 0;
+        top: 3px;
+        color: #e74c3c;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+        .image-grid {
+            grid-template-rows: repeat(2, 150px);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .image-grid {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 200px 150px 150px;
+        }
+
+        .grid-item.large {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .section-header h1 {
+            font-size: 2rem;
+        }
+
+        .info-content h2 {
+            font-size: 1.5rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .image-grid {
+            grid-template-columns: 1fr;
+            grid-template-rows: repeat(5, 150px);
+        }
+
+        .grid-item.large {
+            grid-column: span 1;
+        }
+
+        .temple-info {
+            padding: 15px;
+        }
+    }
+</style>
+
+<!-- Rest of your HTML content remains the same -->
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Intercity<span> Cab Taxi</span></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+                aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="oi oi-menu"></span> Menu
+            </button>
+
+            <div class="collapse navbar-collapse" id="ftco-nav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item "><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item active"><a href="tour Package.html" class="nav-link">Tour Package</a></li>
+                    <!--<li class="nav-item"><a href="hotel.html" class="nav-link">Hotel</a></li>-->
+                    <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- END nav -->
+    <section class="hero-wrap hero-wrap-2 js-fullheight"
+        style="background-image: url('https://images.unsplash.com/photo-1585086814044-71b3843c05e8?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-center">
+                <div class="col-md-9 ftco-animate pb-5 text-center">
+                    <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home <i
+                                    class="fa fa-chevron-right"></i></a></span> <span>Tour No 3<i
+                                class="fa fa-chevron-right"></i></span></p>
+                    <h1 class="mb-0 bread">Tour No 3</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="image-grid-section">
+        <div class="container">
+            <div class="section-header">
+                <h1>Tour No 3</h1>
+                <h5>Time: 2hrs 30</h5>
+                <h1>Wilson Point</h1>
+            </div>
+
+            <!-- Panchganga Temple -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://mahabaleshwartourism.in/images/places-to-visit/headers/wilson-point-sunrise-point-mahabaleshwar-tourism-entry-fee-timings-holidays-reviews-header.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://res.cloudinary.com/kmadmin/image/upload/v1727355822/kiomoi/Wilson_Point_0803.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0b/7e/2b/4e/view.jpg?w=900&h=500&s=1');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcLhjfjvHGDD8RGMmvbUacIonPLLWZYa8Jw6eDtZlMc8GRuyxjIY4eQt30Ef9QmMlL9FQ&usqp=CAU');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxU38pEb9qL9BB5R08PV5u1FnU5GQ6uzHGGW8m8t_2T1uPWP-3D1UraVWBXiHIGwILMHA&usqp=CAU');">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2>Wilson Point</h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt"></i> Wilson Point is the highest elevation in
+                                Mahabaleshwar at approximately 1,439 m (4,721 ft)</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Named after Sir Leslie Wilson, former Governor of
+                                Bombay, and originally called Sindola Hill</li>
+                            <h5>Why Visit Wilson Point?</h5>
+                            <li><i class="fas fa-map-marker-alt"></i> It’s the only viewpoint in Mahabaleshwar where you
+                                can witness both sunrise and sunset over the valley</li>
+                            <li><i class="fas fa-map-marker-alt"></i> A vast rocky plateau with three multi-level
+                                viewing towers, each offering different angles of the landscape—from Mahabaleshwar town
+                                to Panchgani plateaus and Lingamala waterfall route</li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </section>
+
+    <section class="image-grid-section">
+        <div class="container">
+            <div class="section-header">
+                <h1> Ganesh Temple</h1>
+            </div>
+
+            <!-- Window Point -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://content3.jdmagicbox.com/v2/comp/mahabaleshwar/n2/9999p2168.2168.220317211704.i1n2/catalogue/shree-ganesh-temple-mahabaleshwar-ho-mahabaleshwar-temples-7OTgutLi3W.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://content3.jdmagicbox.com/v2/comp/mahabaleshwar/n2/9999p2168.2168.220317211704.i1n2/catalogue/shree-ganesh-temple-mahabaleshwar-ho-mahabaleshwar-temples-h9ZbBvNhXC.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeUEB6kpMED1Ka-iMhcBahvTpJdypsUhSttpTU4MfLEFrIk45cwngXAMtSTDlchAgyZv8&usqp=CAU');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://content3.jdmagicbox.com/v2/comp/mahabaleshwar/n2/9999p2168.2168.220317211704.i1n2/catalogue/shree-ganesh-temple-mahabaleshwar-ho-mahabaleshwar-temples-h9ZbBvNhXC.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUogUU6KbujvnKIunJWJJvk3AaS_xVPT7H3V35GnSTHyGmHIrqsB2VLCPxnIc-7Wl4RM4&usqp=CAU');">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2>Ganesh Temple</h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-water"></i>The temple is named after the powerful Swayambhu
+                                (self‑manifested) Shiva Linga, believed to be shaped like a rudraksha and visible only
+                                at its tip. It symbolizes Trigunatmak Linga (Mahabaleshwar, Atibaleshwar &
+                                Koteshwar)</i>
+                            <li><i class="fas fa-water"></i> to legend, the demon Mahabal surrendered to the gods and
+                                Shiva agreed to reside there forever—giving rise to the name Mahabaleshwar</i>
+                            <li><i class="fas fa-water"></i> temple isn’t just a pilgrimage stop—it’s the spiritual
+                                heart of Mahabaleshwar, believed to be a holy abode of Shiva himself. The ancient
+                                Swayambhu Linga, rich mythology, serene Sahyadri setting, and architectural beauty
+                                combine to make it a compelling spiritual experience. Nearby attractions like Krishnabai
+                                Temple, Panchganga Temple, Lingamala Waterfall, and Wilson Point add depth to your
+                                visit</i>
+
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Window Point -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://content.jdmagicbox.com/comp/mahabaleshwar/x8/9999p2168.2168.201216112701.x7x8/catalogue/river-orchid-resort-tapola-mahabaleshwar-hotels-rs-1001-to-rs-2000--17i06o2crg-250.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://content.jdmagicbox.com/comp/mahabaleshwar/x8/9999p2168.2168.201216112701.x7x8/catalogue/river-orchid-resort-tapola-mahabaleshwar-resorts-ibpq5mcc26-250.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://content.jdmagicbox.com/comp/mahabaleshwar/b8/9999p2168.2168.210921225841.s1b8/catalogue/top-hill-agro-tourism-tapola-mahabaleshwar-hotels-b63xzpahft.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://r1imghtlak.ibcdn.com/9353678450c711eb93860242ac110003.jpeg?&downsize=382:159&crop=382:159;0,18&output-format=webp');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://images.trvl-media.com/lodging/105000000/104280000/104271400/104271320/0559ce23_y.jpg?impolicy=resizecrop&rw=340&ch=150');">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2> Machutar Village</h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-water"></i>Machutar is situated approximately 8 km from Mahabaleshwar
+                                town, accessible via Satara–Medha Road</i>
+                            <li><i class="fas fa-water"></i>A quiet rural escape, reflecting authentic village life
+                                amidst the Western Ghats.</i>
+                            <li><i class="fas fa-water"></i>Offers agricultural landscapes and greenery, appealing to
+                                nature lovers and photographers.</i>
+                            <li><i class="fas fa-water"></i>Cultural relevance through the ancient Ganesh temple,
+                                combining history and spirituality.</i>
+
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Window Point -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/e1/e4/43/view-from-king-s-chair.jpg?w=1200&h=1200&s=1');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkh1No5oACk6GVIAu5BVhPbo9gLEchClGc5azjMXJmMp9JRdF6-V5Vpwnp038NQzGnX24&usqp=CAU');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQOZjjCWeBuEQ_1YdZploXvPN8a77nfOhnyyc1aI52cgLupWfpF5YYW_m8widqf801u3s&usqp=CAU');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/39/27/08/caption.jpg?w=300&h=300&s=1');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjeNPjppFxrXp15WvCGxh8qioVV24Pd79p8Y89BV0VlDQKCe9yCqzQGzKJVvVJq-hrrzy-v1oAd5JsSdut3CP3kdn8vyki4Jn7BNY0sch8cdoah-DgCCslM63sBU-ZiYwiAvckNhbiT2PE/s1600/DSC_0273.JPG');">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2> King’s Chair</h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-water"></i>King’s Chair is a naturally carved rock formation resembling
+                                a seat, located within the Plato Point zone, about 6 km northwest of Mahabaleshwar town
+                                on the Satara–Mahabaleshwar road</i>
+                            <li><i class="fas fa-water"></i>The rock is part of a plateau surrounded by dense forest,
+                                and local lore says Chhatrapati Shivaji Maharaj rested here during his travels, giving
+                                the spot its regal name </i>
+                                <h5>why visit?</h5>
+                            <li><i class="fas fa-water"></i>Perfect for a quiet nature walk combined with scenic hill
+                                views.</i>
+                            <li><i class="fas fa-water"></i>The King’s Chair formation offers a unique photo opportunity
+                                with a touch of historical legend.</i>
+                            <li><i class="fas fa-water"></i>Less crowded than mainstream viewpoints—ideal for a peaceful
+                                morning or reflective evening stop.
+
+                                </i>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="image-grid-section">
+        <div class="container">
+            <div class="section-header">
+                <h1> lingmala Waterfall</h1>
+            </div>
+
+            <!-- Window Point -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://live.staticflickr.com/2034/2120333835_8dcba380e4_z.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://mahabaleshwartourism.in/images/places-to-visit/headers/lingmala-waterfall-mahabaleshwar-tourism-entry-fee-timings-holidays-reviews-header.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/b0/12/1f/the-majestic-lingmala.jpg?h=-1&s=1&w=900');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://media1.thrillophilia.com/filestore/0inkjxvndvu7x9yqovjgiwgt1q11_1577365712_shutterstock_1554661736.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://www.placestovisitmaharashtra.com/wp-content/uploads/2017/06/lingmala-waterfalls.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2>lingmala waterfall</h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-water"></i>Lingmala is a majestic waterfall formed by the Venna River,
+                                located about 6 km from Mahabaleshwar bus stand, on the road toward Panchgani. It
+                                features two main cascades: a safe mini waterfall and the dramatic main fall, plunging
+                                approximately 500–600 feet into the valley below</i>
+                                <h5>Why Visit?</h5>
+                            <li><i class="fas fa-water"></i> Picturesque and powerful waterfall surrounded by lush
+                                greenery, especially during monsoon.</i>
+                            <li><i class="fas fa-water"></i>Two-level experience—relax at the mini falls + adventure
+                                trek to the upper viewpoint</i>
+                            <li><i class="fas fa-water"></i>Close to Mahabaleshwar attractions like Venna Lake, Wilson
+                                Point, Kate’s Point, and others—perfect for combining into a half-day sightseeing
+                                route</i>
+
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="image-grid-section">
+        <div class="container">
+            <div class="section-header">
+                <h1> Venna Lake </h1>
+            </div>
+
+            <!-- Window Point -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://mahabaleshwartourism.in/images/places-to-visit/headers/venna-lake-mahabaleshwar-tourism-entry-fee-timings-holidays-reviews-header.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://d3gw4aml0lneeh.cloudfront.net/assets/locations/17020/Jw7wfd3ihvny.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://mahabaleshwartourism.in/images//tourist-places/venna-lake-mahabaleshwar/venna-lake-mahabaleshwar-tourism-location-address.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://media1.thrillophilia.com/filestore/nu6q2g6kk66lct0s5vg5tizivnzw_Venna_lake._Mahabaleshwar_281_29.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://imgmediagumlet.lbb.in/media/2023/07/64be398a883f082c5386ecfa_1690188170229.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2> Venna Lake </h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-water"></i>Venna Lake is a picturesque man‑made reservoir, built in
+                                1842 by Raja Appasaheb Maharaj of Satara, to provide water for Mahabaleshwar town</i>
+
+                            <li><i class="fas fa-water"></i>Located about 2 km from Mahabaleshwar market and bus stand,
+                                it's surrounded by lush greenery and rolling hills, making it a serene escape from the
+                                bustle of town</i>
+                                <h5>Why Visit?</h5>
+                            <li><i class="fas fa-water"></i>Venna Lake combines natural beauty with engaging
+                                activities—boating amidst forested hills, lakeside treats, and little funfair
+                                attractions to make it a relaxing family-friendly stop or romantic lakeside outing.</i>
+
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="ftco-footer bg-bottom ftco-no-pt" style="background-image: url(images/bg_3.jpg);">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md pt-5">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">About</h2>
+                        <p>Discover Your Favorite Place with Us</p>
+                        <ul class="ftco-footer-social list-unstyled float-md-left float-lft">
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-twitter"></span></a></li>
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-facebook"></span></a></li>
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-instagram"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5 border-left">
+                    <div class="ftco-footer-widget pt-md-5 mb-4 ml-md-5">
+                        <h2 class="ftco-heading-2">Infromation</h2>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="py-2 d-block">Online Enquiry</a></li>
+                            <li><a href="#" class="py-2 d-block">General Enquiries</a></li>
+                            <li><a href="#" class="py-2 d-block">Booking Conditions</a></li>
+                            <li><a href="#" class="py-2 d-block">Privacy and Policy</a></li>
+                            <li><a href="#" class="py-2 d-block">Refund Policy</a></li>
+                            <li><a href="#" class="py-2 d-block">Call Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5 border-left">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">Pages</h2>
+                        <ul class="list-unstyled">
+                            <li><a href="index.html" class="py-2 d-block">Home</a></li>
+                            <li><a href="about.html" class="py-2 d-block">About</a></li>
+                            <li><a href="tour Package.html" class="py-2 d-block">Tour Package</a></li>
+
+                            <li><a href="blog.html" class="py-2 d-block">Blog</a></li>
+                            <li><a href="contact.html" class="py-2 d-block">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5 border-left">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">Have a Questions?</h2>
+                        <div class="block-23 mb-3">
+                            <ul>
+                                <li><span class="icon fa fa-map-marker"></span><span class="text">Mahabaleshwar</span>
+                                </li>
+                                <li><a href="#"><span class="icon fa fa-phone"></span><span class="text">+9763177055/
+                                            9763688599/9004776037</span></a></li>
+                                <li><a href="#"><span class="icon fa fa-paper-plane"></span><span class="text">
+                                            intercitycabtaxi@gmail.com</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 text-center">
+
+                    <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                        &copy;
+                        <script>document.write(new Date().getFullYear());</script> Mahabaleshwar Tour & Travel All
+                        rights reserved
+                        Design by
+                        <a href="https://absoftwaresolution.co.in/" target="_blank">AB software Solution</a>
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- loader -->
+    <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
+            <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
+            <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
+                stroke="#F96D00" />
+        </svg></div>
+
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/jquery.animateNumber.min.js"></script>
+    <script src="js/bootstrap-datepicker.js"></script>
+    <script src="js/scrollax.min.js"></script>
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+    <script src="js/google-map.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

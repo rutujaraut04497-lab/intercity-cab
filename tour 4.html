@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>InterCity Cab Taxi</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Arizonia&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="css/animate.css">
+
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+
+    <link rel="stylesheet" href="css/bootstrap-datepicker.css">
+    <link rel="stylesheet" href="css/jquery.timepicker.css">
+
+
+    <link rel="stylesheet" href="css/flaticon.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+    /* Base Styles */
+    .image-grid-section {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+        line-height: 1.6;
+        padding: 20px 0;
+        background-color: #f9f9f9;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 20px 0;
+        border-bottom: 2px solid #e1e1e1;
+    }
+
+    .section-header h1 {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .section-header h5 {
+        font-size: 1.2rem;
+        color: #7f8c8d;
+        font-weight: normal;
+    }
+
+    /* Temple Card Styles */
+    .temple-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        margin-bottom: 40px;
+        transition: transform 0.3s ease;
+    }
+
+    .temple-card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Image Grid Styles */
+    .image-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 200px);
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .grid-item {
+        position: relative;
+        background-size: cover;
+        background-position: center;
+        border-radius: 4px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .grid-item:hover {
+        transform: scale(1.02);
+    }
+
+    .grid-item.large {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    .image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.2);
+        transition: background 0.3s ease;
+    }
+
+    .grid-item:hover .image-overlay {
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+    /* Temple Info Styles */
+    .temple-info {
+        padding: 25px;
+    }
+
+    .info-content h2 {
+        font-size: 1.8rem;
+        color: #2c3e50;
+        margin-bottom: 15px;
+    }
+
+    .divider {
+        height: 3px;
+        width: 60px;
+        background: #e74c3c;
+        margin-bottom: 20px;
+    }
+
+    .temple-info ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .temple-info li {
+        margin-bottom: 12px;
+        padding-left: 30px;
+        position: relative;
+    }
+
+    .temple-info li i {
+        position: absolute;
+        left: 0;
+        top: 3px;
+        color: #e74c3c;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+        .image-grid {
+            grid-template-rows: repeat(2, 150px);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .image-grid {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 200px 150px 150px;
+        }
+
+        .grid-item.large {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .section-header h1 {
+            font-size: 2rem;
+        }
+
+        .info-content h2 {
+            font-size: 1.5rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .image-grid {
+            grid-template-columns: 1fr;
+            grid-template-rows: repeat(5, 150px);
+        }
+
+        .grid-item.large {
+            grid-column: span 1;
+        }
+
+        .temple-info {
+            padding: 15px;
+        }
+    }
+</style>
+
+<!-- Rest of your HTML content remains the same -->
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Intercity<span> Cab Taxi</span></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+                aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="oi oi-menu"></span> Menu
+            </button>
+
+            <div class="collapse navbar-collapse" id="ftco-nav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item "><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item active"><a href="tour Package.html" class="nav-link">Tour Package</a></li>
+                    <!--<li class="nav-item"><a href="hotel.html" class="nav-link">Hotel</a></li>-->
+                    <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- END nav -->
+    <section class="hero-wrap hero-wrap-2 js-fullheight"
+        style="background-image: url('https://images.unsplash.com/photo-1585086814044-71b3843c05e8?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-center">
+                <div class="col-md-9 ftco-animate pb-5 text-center">
+                    <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home <i
+                                    class="fa fa-chevron-right"></i></a></span> <span>Tour No 3<i
+                                class="fa fa-chevron-right"></i></span></p>
+                    <h1 class="mb-0 bread">Tour No 3</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="image-grid-section">
+        <div class="container">
+            <div class="section-header">
+                <h1>Tour No 4</h1>
+                <h5>Time: 2hrs 30</h5>
+                <h1>Pratapgarh Fort</h1>
+            </div>
+
+            <!-- Panchganga Temple -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://s7ap1.scene7.com/is/image/incredibleindia/pratapgarh-fort-mahabaleshwar-maharashtra-1-attr-hero?qlt=82&ts=1726668891652');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1d/6e/ef/d4/pratapgad.jpg?h=-1&s=1&w=1200');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://mahabaleshwartourism.in/images/places-to-visit/headers/pratapgarh-fort-mahabaleshwar-tourism-entry-fee-timings-holidays-reviews-header.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://static.wixstatic.com/media/ffb7e9_e9f298bab9664aaa9458c5c632de0caf~mv2.png/v1/fill/w_568,h_324,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ffb7e9_e9f298bab9664aaa9458c5c632de0caf~mv2.png');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://i.pinimg.com/736x/5f/0d/f8/5f0df89ab8b180b063ff3cdf65e6ba91.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2>Pratapgarh Fort</h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <h5>Historical Significance</h5>
+                            <li><i class="fas fa-map-marker-alt"></i>Built in 1656 by Chhatrapati Shivaji Maharaj to
+                                guard the strategic Par Pass connecting the Konkan region to the Deccan plateau </li>
+                            <li><i class="fas fa-map-marker-alt"></i> Site of the famous Battle of Pratapgarh on 10
+                                November 1659, where Shivaji famously defeated Afzal Khan, marking a pivotal Rajarally
+                                triumph and setting the stage for Maratha ascendancy </li>
+                            <h5>Why Visit?</h5>
+                            <li><i class="fas fa-map-marker-alt"></i> A must-see for history enthusiasts seeking to
+                                relive Shivaji’s legacy.</li>
+                            <li><i class="fas fa-map-marker-alt"></i>Offers a blend of scenic Sahyadri views,
+                                architectural heritage, and strategic legacy. </li>
+                            <li><i class="fas fa-map-marker-alt"></i> Works well as a half-day excursion from
+                                Mahabaleshwar—especially when combined with nearby attractions like Lingmala Falls,
+                                Venna Lake, or Elephant’s Head Point.</li>
+
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Panchganga Temple -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://d3gw4aml0lneeh.cloudfront.net/assets/locations/Gz2K3AnYSGAL.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://s7ap1.scene7.com/is/image/incredibleindia/bhavani-temple-mahabaleshwar-maharashtra-2-attr-hero-1?qlt=82&ts=1726668943835');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://s7ap1.scene7.com/is/image/incredibleindia/bhavani-temple-mahabaleshwar-maharashtra-bhavani-mata-temple-2-mahableshwar-attr-about?qlt=82&ts=1726668967357');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://s7ap1.scene7.com/is/image/incredibleindia/bhavani-temple-mahabaleshwar-maharashtra-1-attr-hero-1?qlt=82&ts=1726668981312');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://www.shutterstock.com/image-photo/mahabaleshwar-india-20-january-2023-600nw-2258512997.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2> Bhavani Mata Temple</h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt"></i> This temple is located within Pratapgarh Fort,
+                                roughly 23–24 km west of Mahabaleshwar at an elevation of about 1,080 m. It was built in
+                                1656 by Chhatrapati Shivaji Maharaj and later had its roof reconstructed by Raja
+                                Pratapsingh in the 19th century</li>
+                            <li><i class="fas fa-map-marker-alt"></i> The main shrine is dedicated to Goddess Bhavani,
+                                worshipped as a powerful form of the Mother Goddess and revered deeply by Shivaji
+                                himself—who is believed to have offered prayers here before the famous battle where he
+                                defeated Afzal Khan</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Inside, you’ll find two pillars of antiquity, a
+                                small sacred pond, and paintings depicting Shivaji Maharaj—contributing to the temple's
+                                historic significance</li>
+                            <h5> Why It’s Worth Visiting</h5>
+                            <li><i class="fas fa-map-marker-alt"></i> The temple is a historical touchstone—Shivaji
+                                Maharaj’s spiritual site, giving it deep cultural resonance.</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Whether you’re drawn by faith, architecture, or
+                                nature, the temple amid the vastness of Pratapgarh Fort and Sahyadri landscapes creates
+                                an unforgettable experience.</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Easy to combine with a half-day excursion from
+                                Mahabaleshwar, including viewpoints like Lingmala Falls and Elephant’s Head Point.</li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Panchganga Temple -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/78/49/dc/pratap-singh-park.jpg?h=500&s=1&w=900');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://media-cdn.tripadvisor.com/media/photo-s/1a/78/4a/02/pratap-singh-park.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://media-cdn.tripadvisor.com/media/photo-s/07/b6/82/33/pratap-singh-park.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/ae/41/19/kids-play-area.jpg?h=-1&s=1&w=900');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk9RkI78NzXw1O27_ZjZnZEjMbFXYiXskJNA&s');">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2>Pratap Singh Park </h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt"></i> A relaxing green space for those looking to escape
+                                crowded viewpoints or enjoy fresh air near the lake.
+
+                            </li>
+                            <li><i class="fas fa-map-marker-alt"></i>A photo‑friendly garden, especially attractive
+                                during rainy or post‑monsoon seasons when flowers are in full bloom.
+                            </li>
+                            <li><i class="fas fa-map-marker-alt"></i> An easy half-hour to one-hour stop that
+                                complements larger sightseeing routes like Wilson Point, Venna Lake, or Elephant’s Head.
+
+                            </li>
+                            <li><i class="fas fa-map-marker-alt"></i> Pratap Singh Park, situated on the
+                                Panchgani–Mahabaleshwar Road, is a charming garden park that borders Venna Lake. It
+                                offers gorgeous views of the lake combined with landscaped flower beds and peaceful
+                                walking paths.
+
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Panchganga Temple -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ80isN3nQM5wjdylMLSCbgWbYtNYp-FagTdl9TUqF4ulYWvdlHvFEa2J8YhQCN5Snn4uY&usqp=CAU');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://media-cdn.tripadvisor.com/media/photo-s/0e/d9/5a/d7/shivaji-maharaj-statue.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://media-cdn.tripadvisor.com/media/photo-s/02/f5/8a/ab/pratapgad-fort.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwitD7Y-HYVM6GLTzhTh-UwO7tNB6CNrnZ24yjg2aBdaTPGoZGp70t3knC27KOAFoviu4&usqp=CAU');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsygcRvQP9_uIkC_n3lO2-1BHwe4lhawSxyUjbt65XOJyVnl05bpXjg_gDPbOc63BxlGU&usqp=CAU');">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2>Chh. Shivaji Maharaj statue</h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <h5>About the Statue</h5>
+                            <li><i class="fas fa-map-marker-alt"></i> Situated in the upper fort of Pratapgarh Fort
+                                (~23–24 km from Mahabaleshwar, altitude ~1,080 m), the 17‑foot bronze equestrian statue
+                                of Chhatrapati Shivaji Maharaj is a focal monument at the fort entrancing visitors. This
+                                statue was unveiled by India’s first Prime Minister, Jawaharlal Nehru, on 30 November
+                                1957 </li>
+                            <h5>Why It’s Significant</h5>
+                            <li><i class="fas fa-map-marker-alt"></i> The statue honors the founder of the Maratha
+                                Empire in lifelike grandeur. Its equestrian pose, with Shivaji's horse standing on three
+                                legs, signals that he survived his battles—a classic symbol in Indian historical
+                                iconography</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Installed shortly after independence, during a
+                                time of national assertion, the statue blends history, identity, and natural beauty at
+                                Pratapgarh Fort.
+
+                            </li>
+                            <li><i class="fas fa-map-marker-alt"></i> </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Panchganga Temple -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large" style="background-image: url('https://www.punetourstravelss.com/images/tour/western/Mahabaleshwar-Panchgani/lodwick-point.webp');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item" style="background-image: url('https://www.hlimg.com/images/deals/360X230/deals_202109111631342329-0.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item" style="background-image: url('https://5.imimg.com/data5/SELLER/Default/2023/4/297178305/PU/UG/SN/9160165/mahabaleshwar-tour-package-500x500.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDKwVC780js34quiHQbqcUP2cNIXPIj3Y8C7s6xJWAPVNQYE8JJV1Ur6QFspuWuQAo7ZI&usqp=CAU');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkSaOfXDe_QSTemqxSa1ux4WUxajgBHZEWus4re9nXzc2vPfFP0QiIOllzGpA4hh2zyv0&usqp=CAU');">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2> Kadelot Point</h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt"></i> Kadelot Point is a dramatic cliff edge at
+                                Pratapgarh Fort, known historically as a site where traitors and criminals were hurled
+                                off—a form of royal punishment in Shivaji’s era</li>
+                                <h5>Why Visit?</h5>
+                            <li><i class="fas fa-map-marker-alt"></i> Combines aesthetic beauty with rich history—a
+                                cliff point with a raw and authentic story behind it.</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Ideal for travelers interested in Maratha-era
+                                history, fort architecture, and dramatic sunset or midday valley panoramas.</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Conveniently paired with other attractions within
+                                Pratapgarh Fort and nearby viewpoints.
+
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </section>
+
+
+    <footer class="ftco-footer bg-bottom ftco-no-pt" style="background-image: url(images/bg_3.jpg);">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md pt-5">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">About</h2>
+                        <p>Discover Your Favorite Place with Us</p>
+                        <ul class="ftco-footer-social list-unstyled float-md-left float-lft">
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-twitter"></span></a></li>
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-facebook"></span></a></li>
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-instagram"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5 border-left">
+                    <div class="ftco-footer-widget pt-md-5 mb-4 ml-md-5">
+                        <h2 class="ftco-heading-2">Infromation</h2>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="py-2 d-block">Online Enquiry</a></li>
+                            <li><a href="#" class="py-2 d-block">General Enquiries</a></li>
+                            <li><a href="#" class="py-2 d-block">Booking Conditions</a></li>
+                            <li><a href="#" class="py-2 d-block">Privacy and Policy</a></li>
+                            <li><a href="#" class="py-2 d-block">Refund Policy</a></li>
+                            <li><a href="#" class="py-2 d-block">Call Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5 border-left">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">Pages</h2>
+                        <ul class="list-unstyled">
+                            <li><a href="index.html" class="py-2 d-block">Home</a></li>
+                            <li><a href="about.html" class="py-2 d-block">About</a></li>
+                            <li><a href="tour Package.html" class="py-2 d-block">Tour Package</a></li>
+
+                            <li><a href="blog.html" class="py-2 d-block">Blog</a></li>
+                            <li><a href="contact.html" class="py-2 d-block">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5 border-left">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">Have a Questions?</h2>
+                        <div class="block-23 mb-3">
+                            <ul>
+                                <li><span class="icon fa fa-map-marker"></span><span class="text">Mahabaleshwar</span>
+                                </li>
+                                <li><a href="#"><span class="icon fa fa-phone"></span><span class="text">+9763177055/
+                                            9763688599/9004776037</span></a></li>
+                                <li><a href="#"><span class="icon fa fa-paper-plane"></span><span class="text">
+                                            intercitycabtaxi@gmail.com</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 text-center">
+
+                    <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                        &copy;
+                        <script>document.write(new Date().getFullYear());</script> Mahabaleshwar Tour & Travel All
+                        rights reserved
+                        Design by
+                        <a href="https://absoftwaresolution.co.in/" target="_blank">AB software Solution</a>
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- loader -->
+    <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
+            <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
+            <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
+                stroke="#F96D00" />
+        </svg></div>
+
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/jquery.animateNumber.min.js"></script>
+    <script src="js/bootstrap-datepicker.js"></script>
+    <script src="js/scrollax.min.js"></script>
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+    <script src="js/google-map.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

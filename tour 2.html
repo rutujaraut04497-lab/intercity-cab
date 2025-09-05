@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>InterCity Cab Taxi</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Arizonia&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+    <link rel="stylesheet" href="css/bootstrap-datepicker.css">
+    <link rel="stylesheet" href="css/jquery.timepicker.css">
+    <link rel="stylesheet" href="css/flaticon.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Base Styles */
+        .image-grid-section {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px 0;
+            background-color: #f9f9f9;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .section-header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            border-radius: 2px;
+        }
+
+        .section-header h5 {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            font-weight: normal;
+            margin-top: 15px;
+        }
+
+        /* Temple Card Styles */
+        .temple-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 60px;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .temple-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .temple-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Image Grid Styles */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 200px);
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .grid-item {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .grid-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+        }
+
+        .grid-item:hover {
+            transform: scale(1.05);
+        }
+
+        .grid-item:hover::before {
+            opacity: 1;
+        }
+
+        .grid-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            transition: background 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            z-index: 2;
+        }
+
+        .grid-item:hover .image-overlay {
+            opacity: 1;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .view-more {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 16px;
+            background: rgba(52, 152, 219, 0.8);
+            border-radius: 20px;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .grid-item:hover .view-more {
+            transform: translateY(0);
+        }
+
+        /* Temple Info Styles */
+        .temple-info {
+            padding: 30px;
+            position: relative;
+        }
+
+        .info-content h2 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .info-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #3498db;
+            border-radius: 2px;
+        }
+
+        .divider {
+            height: 3px;
+            width: 60px;
+            background: #3498db;
+            margin-bottom: 20px;
+            border-radius: 2px;
+        }
+
+        .temple-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .temple-info li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .temple-info li:hover {
+            transform: translateX(5px);
+        }
+
+        .temple-info li i {
+            position: absolute;
+            left: 0;
+            top: 3px;
+            color: #3498db;
+            transition: transform 0.3s ease;
+        }
+
+        .temple-info li:hover i {
+            transform: scale(1.2);
+        }
+
+        /* Floating animation for section headers */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .section-header h1 {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Pulse animation for cards */
+        @keyframes pulse {
+            0% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); }
+            50% { box-shadow: 0 10px 30px rgba(52, 152, 219, 0.2); }
+            100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); }
+        }
+
+        .temple-card:hover {
+            animation: pulse 2s infinite;
+        }
+
+        /* Special styling for food section */
+        .food-highlight {
+            background: linear-gradient(135deg, #fff6e6 0%, #fff 100%);
+            border-left: 4px solid #e67e22;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .food-highlight h5 {
+            color: #e67e22;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .food-highlight li {
+            color: #7f8c8d;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .image-grid {
+                grid-template-rows: repeat(2, 150px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .image-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 200px 150px 150px;
+            }
+
+            .grid-item.large {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .section-header h1 {
+                font-size: 2rem;
+            }
+
+            .info-content h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .image-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(5, 150px);
+            }
+
+            .grid-item.large {
+                grid-column: span 1;
+            }
+
+            .temple-info {
+                padding: 20px;
+            }
+            
+            .section-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Intercity<span> Cab Taxi</span></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+                aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="oi oi-menu"></span> Menu
+            </button>
+
+            <div class="collapse navbar-collapse" id="ftco-nav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item "><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item active"><a href="tour Package.html" class="nav-link">Tour Package</a></li>
+                    <!--<li class="nav-item"><a href="hotel.html" class="nav-link">Hotel</a></li>-->
+                    <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- END nav -->
+    <section class="hero-wrap hero-wrap-2 js-fullheight"
+        style="background-image: url('https://images.unsplash.com/photo-1585086814044-71b3843c05e8?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-center">
+                <div class="col-md-9 ftco-animate pb-5 text-center">
+                    <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home <i
+                                    class="fa fa-chevron-right"></i></a></span> <span>Tour No 2<i
+                                class="fa fa-chevron-right"></i></span></p>
+                    <h1 class="mb-0 bread">Tour No 2</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="image-grid-section">
+        <div class="container">
+            <div class="section-header">
+                <h1>Tour No 2</h1>
+                <h5>Time: 2hrs 30</h5>
+                <h1>Kate's Point</h1>
+            </div>
+
+            <!-- Kate's Point -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/d9/ab/25/lrm-export-134359847325165.jpg?w=900&h=500&s=1');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://mahabaleshwartourism.in/images/places-to-visit/headers/kates-point-mahabaleshwar-header-mahabaleshwar-tourism.jpg.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://content3.jdmagicbox.com/comp/mahabaleshwar/x9/9999p2168.2168.141211131248.j4x9/catalogue/kates-point-mahabaleshwar-ho-mahabaleshwar-tourist-attraction-79s5lnkx2f.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbxg8m4ced5St6CmulzoXdiw5ZM9kSPVRID2WwHBhCk1RsEbAW4zakDI4EzW7nPhFUENo&usqp=CAU');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://mahabaleshwartourism.in/images//tourist-places/kates-point-mahabaleshwar/kates-point-mahabaleshwar-photo-gallery-mahabaleshwar-tourism.jpg.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2>Kate's Point</h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt"></i> Kate's Point, originally called Nake Khind, sits
+                                about 6–8 km from Mahabaleshwar town on Duchess Road between Mahabaleshwar and
+                                Panchgani, at an altitude of approximately 1,280–1,290 m above sea level</li>
+                            <li><i class="fas fa-water"></i> From this point, you get a sweeping ~270° view over the
+                                Krishna Valley, Dhom Dam, Balakwadi Dam, and the Sahyadri range, including peaks like
+                                Kamalgadh, Panda­vgadh, and Mandardeo</li>
+                            <li><i class="fas fa-history"></i>The viewpoint area includes Echo Point, Elephant's Head
+                                Point, and Needle Hole Point, known for natural rock formations resembling an elephant's
+                                trunk or a hole ("needle hole") </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Echo Point -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://d3gw4aml0lneeh.cloudfront.net/assets/locations/16970/OvA3RF212vcq.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/4f/35/3b/caption.jpg?h=1200&s=1&w=1200');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://d3gw4aml0lneeh.cloudfront.net/assets/locations/16970/x3Uyykf5nhRt.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://d3gw4aml0lneeh.cloudfront.net/assets/locations/16970/BCPlvyQFB2md.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://touringwithpk.com/wp-content/uploads/2021/07/d90-apr-13-117a.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2>Echo Point</h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-landmark"></i> Echo Point is a panoramic viewpoint along Duchess Road,
+                                just a short drive from Mahabaleshwar town. It's famed for its natural acoustics—when
+                                you call out here, your voice echoes off the surrounding hills. You'll also enjoy
+                                sweeping vistas of the Krishna Valley, Dhom Dam, and distant Sahyadri peaks like
+                                Kamalgarh and Pavangarh </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Needle Hole -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://imgk.timesnownews.com/story/needle_hole_point.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8MJ1xbasdSiqFmV7QthC57SR15rKrlkmxYA&s');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://i0.wp.com/www.ranuchakrabortybhaduri.com/wp-content/uploads/2014/11/f0077.jpg?resize=904%2C601');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://i.ytimg.com/vi/KA69RbUysvk/oardefault.jpg?sqp=-oaymwEYCJUDENAFSFqQAgHyq4qpAwcIARUAAIhC&rs=AOn4CLDIMRd_yot4cS4WbnZCiRpGeJXgvQ');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://live.staticflickr.com/8182/8033489354_d361c52931_b.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2>Needle Hole</h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-landmark"></i> A natural rock formation featuring a slender hole
+                                between two basaltic rocks—looking like the eye of a needle—while the overall profile
+                                resembles an elephant's head and trunk</li>
+                            <li><i class="fas fa-landmark"></i>It offers panoramic views of the Sahyadri mountain range,
+                                the Krishna Valley, Dhom Dam, and forested valleys </li>
+                            <li><i class="fas fa-landmark"></i>Situated just about 7 km east of central Mahabaleshwar,
+                                right next to Kate's Point and Echo Point </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Elephant's Head Point -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/d7/a9/a2/view-of-rock-formation.jpg?h=-1&s=1&w=1200');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://mahabaleshwartourism.in/images/places-to-visit/headers/elephants-head-point-mahabaleshwar-tourism-entry-fee-timings-holidays-reviews-header.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/a/ac/Elephant%27s_Head_Point_-_Mahabaleshwar.png');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://www.trawell.in/admin/images/upload/162482846Mahabaleshwar_Elephants_Head_Point-Main.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://i.pinimg.com/736x/8c/1a/ff/8c1affe016061125e1f6cdf3ec656664.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2> Elephant's Head Point</h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-landmark"></i>A naturally formed overhanging rock cliff shaped like an
+                                elephant's head and trunk, hence the name Elephant's Head Point. Viewed from a distance,
+                                the gap forms a needle-like hole—giving it the alternate name Needle's Point </li>
+                            <li><i class="fas fa-landmark"></i> Perched at around 1,280–1,370 m above sea level, it
+                                offers sweeping panoramic views of the Sahyadri ranges and the surrounding valleys</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strawberry Gardens -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://im.whatshot.in/img/2020/Dec/shivsagargallerynew4-cropped-4-1607950436.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSok60jcWJQB291CN2Y1Pc0m8pTwrvJnJbW8g&s');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://media-cdn.tripadvisor.com/media/photo-s/0a/35/4e/b8/yummy-strawberries-being.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://media.assettype.com/outlooktraveller/2023-08/f8eada68-8751-42c3-98a2-c5e75e6d3610/shutterstock_1666668379.jpg?w=1200&h=675&auto=format%2Ccompress&fit=max&enlarge=true');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://www.thestatesman.com/wp-content/uploads/2017/08/strawberry-517.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2> Strawberry Gardens</h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-landmark"></i> Mahabaleshwar and nearby Panchgani produce about 85% of
+                                India's strawberries, earning them a Geographical Indication (GI) tag since 2010</li>
+                            <li><i class="fas fa-landmark"></i> The region's cool climate and red soil make for uniquely
+                                flavorful strawberries that often get exported globally</li>
+                            <li><i class="fas fa-landmark"></i> Visiting these gardens gives you a first-hand experience
+                                of strawberry farming and allows you to hand-pick the freshest berries</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="image-grid-section">
+        <div class="container">
+            <div class="section-header">
+                <h1> Free Visit To</h1>
+            </div>
+
+            <!-- Bagicha Corner -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://d3gw4aml0lneeh.cloudfront.net/assets/locations/17039/y78NocpH3vWE.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://images.firstpost.com/wp-content/uploads/2022/05/pjimage-2022-05-20T104401.299.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://im.whatshot.in/img/2022/Mar/12549134-932003190187602-7098409895791287267-n-cropped-1647524135.jpg');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/ed/85/3b/caption.jpg?w=1100&h=1100&s=1');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlS8tTbNuSeuVJPg7rEFlTB-RmF392ygaH1A&s');">
+                        <div class="image-overlay">
+                            <span class="view-more">View More</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2>Bagicha Corner </h2>
+                        <div class="divider"></div>
+                        <ul>
+                            <li><i class="fas fa-water"></i> Bagicha Corner is a local institution for quick bites and
+                                artisanal strawberry desserts. While a few diners find it slightly overrated, many agree
+                                it still trumps the more commercialized options in both taste and value—especially for
+                                its signature corn and cream specialties.
+                            </li>
+                        </ul>
+                        <div class="food-highlight">
+                            <h5>Popular Dishes</h5>
+                            <ul>
+                                <li><i class="fas fa-utensils"></i> Strawberry with cream / ice‑cream: Fresh and indulgent when in season, though some note frozen strawberries in off-season may be less impressive</li>
+                                <li><i class="fas fa-utensils"></i> Corn cheese frankie or grilled sandwich: Popular quick bites with mild garlic flavor</li>
+                                <li><i class="fas fa-utensils"></i> Other options include Maharashtrian dishes like pithla bhakari, poha, parathas, etc</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="ftco-footer bg-bottom ftco-no-pt" style="background-image: url(images/bg_3.jpg);">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md pt-5">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">About</h2>
+                        <p>Discover Your Favorite Place with Us</p>
+                        <ul class="ftco-footer-social list-unstyled float-md-left float-lft">
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-twitter"></span></a></li>
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-facebook"></span></a></li>
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-instagram"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5 border-left">
+                    <div class="ftco-footer-widget pt-md-5 mb-4 ml-md-5">
+                        <h2 class="ftco-heading-2">Infromation</h2>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="py-2 d-block">Online Enquiry</a></li>
+                            <li><a href="#" class="py-2 d-block">General Enquiries</a></li>
+                            <li><a href="#" class="py-2 d-block">Booking Conditions</a></li>
+                            <li><a href="#" class="py-2 d-block">Privacy and Policy</a></li>
+                            <li><a href="#" class="py-2 d-block">Refund Policy</a></li>
+                            <li><a href="#" class="py-2 d-block">Call Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5 border-left">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">Pages</h2>
+                        <ul class="list-unstyled">
+                            <li><a href="index.html" class="py-2 d-block">Home</a></li>
+                            <li><a href="about.html" class="py-2 d-block">About</a></li>
+                            <li><a href="tour Package.html" class="py-2 d-block">Tour Package</a></li>
+                            <!--<li><a href="hotel.html" class="py-2 d-block">Hotel</a></li>-->
+                            <li><a href="blog.html" class="py-2 d-block">Blog</a></li>
+                            <li><a href="contact.html" class="py-2 d-block">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5 border-left">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">Have a Questions?</h2>
+                        <div class="block-23 mb-3">
+                            <ul>
+                                <li><span class="icon fa fa-map-marker"></span><span class="text">Mahabaleshwar</span>
+                                </li>
+                                <li><a href="#"><span class="icon fa fa-phone"></span><span class="text">+9763177055/
+                                            9763688599/9004776037</span></a></li>
+                                <li><a href="#"><span class="icon fa fa-paper-plane"></span><span class="text">
+                                            intercitycabtaxi@gmail.com</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p>
+                        &copy;
+                        <script>document.write(new Date().getFullYear());</script> Mahabaleshwar Tour & Travel All
+                        rights reserved
+                        Design by
+                        <a href="https://absoftwaresolution.co.in/" target="_blank">AB software Solution</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- loader -->
+    <div id="ftco-loader" class="show fullscreen">
+        <svg class="circular" width="48px" height="48px">
+            <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
+            <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
+                stroke="#F96D00" />
+        </svg>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/jquery.animateNumber.min.js"></script>
+    <script src="js/bootstrap-datepicker.js"></script>
+    <script src="js/scrollax.min.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false">
+    </script>
+    <script src="js/google-map.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const templeCards = document.querySelectorAll('.temple-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            templeCards.forEach(card => {
+                observer.observe(card);
+            });
+            
+            // Add hover effect to grid items
+            const gridItems = document.querySelectorAll('.grid-item');
+            gridItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>InterCity Cab Taxi</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Arizonia&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <link rel="stylesheet" href="css/animate.css">
+
+  <link rel="stylesheet" href="css/owl.carousel.min.css">
+  <link rel="stylesheet" href="css/owl.theme.default.min.css">
+  <link rel="stylesheet" href="css/magnific-popup.css">
+
+  <link rel="stylesheet" href="css/bootstrap-datepicker.css">
+  <link rel="stylesheet" href="css/jquery.timepicker.css">
+
+
+  <link rel="stylesheet" href="css/flaticon.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<script>
+  // Toggle read more/less functionality
+  document.querySelectorAll('.read-more-btn').forEach(btn => {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      const fullDesc = this.closest('.text').querySelector('.full-desc');
+      const moreImages = this.closest('.text').querySelector('.more-images-container');
+
+      if (fullDesc.style.display === 'none') {
+        fullDesc.style.display = 'block';
+        this.textContent = 'Read less';
+      } else {
+        fullDesc.style.display = 'none';
+        this.textContent = 'Read more';
+      }
+    });
+  });
+
+  // Show more images when main image is clicked
+  document.querySelectorAll('.show-more-images').forEach(img => {
+    img.addEventListener('click', function (e) {
+      e.preventDefault();
+      const moreImages = this.closest('.blog-entry').querySelector('.more-images-container');
+      const readMoreBtn = this.closest('.blog-entry').querySelector('.read-more-btn');
+
+      if (moreImages.style.display === 'none') {
+        moreImages.style.display = 'block';
+        // Also expand the text if it's not already expanded
+        const fullDesc = this.closest('.blog-entry').querySelector('.full-desc');
+        if (fullDesc.style.display === 'none') {
+          fullDesc.style.display = 'block';
+          readMoreBtn.textContent = 'Read less';
+        }
+      } else {
+        moreImages.style.display = 'none';
+      }
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const readMoreBtns = document.querySelectorAll('.read-more-btn');
+
+    readMoreBtns.forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const blogEntry = this.closest('.blog-entry');
+        const shortDesc = blogEntry.querySelector('.short-desc');
+        const fullDesc = blogEntry.querySelector('.full-desc');
+
+        if (fullDesc.style.display === 'none' || !fullDesc.style.display) {
+          fullDesc.style.display = 'block';
+          shortDesc.style.display = 'none';
+          this.textContent = 'Read less';
+          this.classList.add('active');
+        } else {
+          fullDesc.style.display = 'none';
+          shortDesc.style.display = 'block';
+          this.textContent = 'Read more';
+          this.classList.remove('active');
+        }
+      });
+    });
+  });
+</script>
+<style>
+  .show-more-images {
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+  }
+
+  .show-more-images:hover {
+    opacity: 0.9;
+  }
+
+  .more-images-container img {
+    border-radius: 5px;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+  }
+
+  .more-images-container img:hover {
+    transform: scale(1.02);
+  }
+</style>
+<style>
+  .full-desc {
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+
+  .read-more-btn {
+    transition: all 0.3s ease;
+  }
+
+  .read-more-btn.active {
+    background-color: #6c757d;
+  }
+
+  .short-desc {
+    margin-bottom: 15px;
+  }
+
+  .full-desc ul {
+    padding-left: 20px;
+    margin: 10px 0;
+  }
+
+  .full-desc li {
+    margin-bottom: 5px;
+  }
+</style>
+
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Intercity<span> Cab Taxi</span></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+        aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="oi oi-menu"></span> Menu
+      </button>
+
+      <div class="collapse navbar-collapse" id="ftco-nav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="tour Package.html" class="nav-link">Tour Package</a></li>
+          <!--<li class="nav-item"><a href="hotel.html" class="nav-link">Hotel</a></li>-->
+          <li class="nav-item active"><a href="blog.html" class="nav-link">Blog</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- END nav -->
+
+  <section class="hero-wrap hero-wrap-2 js-fullheight"
+    style="background-image: url('images/Mysore-palace_600.jpg');">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-center">
+        <div class="col-md-9 ftco-animate pb-5 text-center">
+          <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home <i
+                  class="fa fa-chevron-right"></i></a></span> <span>Blog <i class="fa fa-chevron-right"></i></span></p>
+          <h1 class="mb-0 bread">Blog</h1>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ftco-section">
+    <div class="container">
+      <div class="row d-flex">
+        <!-- Blog Entry 1 -->
+        <div class="col-md-4 d-flex ftco-animate">
+          <div class="blog-entry justify-content-end">
+            <a href="javascript:void(0)" class="block-20 show-more-images"
+              style="background-image: url('https://visitplacesindia.com/wp-content/uploads/2024/12/venna-lake-mahabaleshwar.jpg');"></a>
+            <div class="text">
+              <div class="d-flex align-items-center mb-4 topp">
+                <div class="one">
+                  <span class="day">1</span>
+                </div>
+                <div class="two">
+                  <span class="yr">Mahabaleshwar</span>
+                  <span class="mos">Maharashtra</span>
+                </div>
+              </div>
+              <h3 class="heading"><a href="#">Venna Lake</a></h3>
+              <p class="short-desc">Venna Lake is one of the tourist attractions of Mahabaleshwar in Maharashtra state
+                in India. The lake was constructed by Shri Appasaheb Maharaj, who was Raja (King) of Satara in 1842.</p>
+              <div class="full-desc" style="display: none;">
+                <p>The lake is surrounded by trees. Tourists can enjoy a boat ride over the lake or a horse ride next to
+                  the lake. A number of small eateries line the banks of the lake. The Mahabaleshwar city market and the
+                  S.T. bus stand is about 2 km (1.2 mi) from the lake.</p>
+                <ul>
+                  <li>Beautiful boating facilities with pedal and row boats</li>
+                  <li>Stunning views of the Sahyadri mountain ranges</li>
+                  <li>Horse riding and pony rides around the lake</li>
+                  <li>Local food stalls serving Maharashtrian delicacies</li>
+                </ul>
+                <p>Coming to the timings, the Venna Lake opens its door for its visitors from 8:00 AM to 8:00 PM on all
+                  days. Please note that boating in the lake is allowed until sunset only.</p>
+              </div>
+              <p><a href="javascript:void(0)" class="btn btn-primary read-more-btn">Read more</a></p>
+
+              <!-- Additional Images (hidden by default) -->
+              <div class="more-images-container" style="display: none;">
+                <div class="row mt-3">
+                  <div class="col-md-6 mb-3">
+                    <img
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRvkMwxO0C7Z-mfwSiDQ1I6YiYzndUsUjpqw&s"
+                      class="img-fluid" alt="Venna Lake View">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <img src="https://res.cloudinary.com/kmadmin/image/upload/v1727355792/kiomoi/Venna_Lake_3546.jpg"
+                      class="img-fluid" alt="Boating at Venna Lake">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <img src="https://example.com/venna-lake3.jpg" class="img-fluid" alt="Sunset at Venna Lake">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <img src="https://example.com/venna-lake4.jpg" class="img-fluid" alt="Horse Riding near Venna Lake">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Entry 2 -->
+        <div class="col-md-4 d-flex ftco-animate">
+          <div class="blog-entry justify-content-end">
+            <a href="blog-single.html" class="block-20"
+              style="background-image: url('https://mahabaleshwartourism.in/images/places-to-visit/headers/mapro-garden-mahabaleshwar-tourism-entry-fee-timings-holidays-reviews-header.jpg');"></a>
+            <div class="text">
+              <div class="d-flex align-items-center mb-4 topp">
+                <div class="one">
+                  <span class="day">2</span>
+                </div>
+                <div class="two">
+                  <span class="yr">Panchgani</span>
+                  <span class="mos">Maharashtra</span>
+                </div>
+              </div>
+              <h3 class="heading"><a href="#">Mapro Garden</a></h3>
+              <p class="short-desc">Regardless of whether you are traveling to unwind or spend some time with your loved
+                ones, the act of moving away from routine life is fulfilling. Away from your everyday chores, </p>
+              <div class="full-desc" style="display: none;">
+                <p> boring drives to work, non-stop office messages, and unending tasks, you need a break for yourself.
+                  Travelling allows you to enjoy things that interest you. What could be better than taking that long
+                  pending break and heading to plush strawberry farms tucked away amidst the hills. To spend an exciting
+                  day in the lap of nature, visit Mapro Garden with your family.</p>
+                <ul>
+                  <p>Settled amid the beautiful hills of Panchgani, Mapro Garden is one of the popular tourist places to
+                    visit in Mahabaleshwar. Mapro is an abbreviation of a famous establishment called Mahabaleshwar
+                    Products, making luxurious organic product-based supplies. When it comes to its specialty and
+                    uniqueness, it doesn't lag.</p>
+                </ul>
+                <p>Perfect for nature lovers and photographers throughout the year.</p>
+              </div>
+              <p><a href="#" class="btn btn-primary read-more-btn">Read more</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Entry 3 -->
+        <div class="col-md-4 d-flex ftco-animate">
+          <div class="blog-entry">
+            <a href="blog-single.html" class="block-20"
+              style="background-image: url('https://s7ap1.scene7.com/is/image/incredibleindia/pratapgarh-fort-mahabaleshwar-maharashtra-1-attr-hero?qlt=82&ts=1726668891652');"></a>
+            <div class="text">
+              <div class="d-flex align-items-center mb-4 topp">
+                <div class="one">
+                  <span class="day">3</span>
+                </div>
+                <div class="two">
+                  <span class="yr">Mahabaleshwar</span>
+                  <span class="mos">Maharashtra</span>
+                </div>
+              </div>
+              <h3 class="heading"><a href="#">Pratapgad Fort</a></h3>
+              <p class="short-desc">Pratapgad Fort, located near Mahabaleshwar in Maharashtra, India, is a historic fort
+                known for its strategic importance and the legendary Battle of Pratapgad.Built by </p>
+              <div class="full-desc" style="display: none;">
+                <p>Chhatrapati Shivaji Maharaj in 1656,it played a crucial role in the Maratha empire's
+                  history. The fort is divided into an upper and lower section, featuring temples, watchtowers, and
+                  bastions. </p>
+
+                <p>Historical Importance:
+                  The fort is renowned for the Battle of Pratapgad fought on November 10, 1659, where Shivaji Maharaj
+                  defeated Afzal Khan of the Bijapur Sultanate.
+                  Strategic Location:
+                  Built to safeguard the Par Pass and control the Nira and Koyna rivers, it offered a vantage point for
+                  defense. </p>
+                <p>Afzal Khan's Tomb:
+                  Located at the base of the fort, it marks the site where Afzal Khan was buried after the battle. </p>
+                <p>Shivaji Maharaj's Statue:
+                  A 17-foot tall statue of Shivaji Maharaj is a prominent feature within the fort.</p>
+              </div>
+              <p><a href="#" class="btn btn-primary read-more-btn">Read more</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Entry 4 -->
+        <div class="col-md-4 d-flex ftco-animate">
+          <div class="blog-entry">
+            <a href="blog-single.html" class="block-20"
+              style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTivr2riL5gu80HRz2JWGlSYwzWaM2BuWFVOg&s');"></a>
+            <div class="text">
+              <div class="d-flex align-items-center mb-4 topp">
+                <div class="one">
+                  <span class="day">4</span>
+                </div>
+                <div class="two">
+                  <span class="yr">Mahabaleshwar</span>
+                  <span class="mos">Maharashtra</span>
+                </div>
+              </div>
+              <h3 class="heading"><a href="#">Mahabaleshwar temple</a></h3>
+              <p class="short-desc">mahableshwer temple Mahabaleshwar Temple is a highly revered Shiva Temple, located
+                in the Satara district of Maharashtra. Its religious significance is more than that of the twelve
+                Jyotirlingas.</p>
+              <div class="full-desc" style="display: none;">
+                <p>Its ancient architecture is characterized by a pyramidal tower set up on an unadorned exterior, while
+                  interiors are flanked with carvings. There are several idols and sculptures of Nandi and Kalabhairava.
+                  The simplicity of the temple is complemented by the majestic backdrop of Sahyadri ranges.
+                </p>
+                <p>The temple has immense religious significance, as it is the only temple in the world with a Linga in
+                  the form of Rudraksha. The 6 feet long ‘Swayambhu’ (self-originated) Shiva Linga, known as the
+                  Mahalingam, is thousands of years old. The sanctum sanctorum which houses the Linga is over 500 years
+                  old, while other parts of the temple were constructed subsequently.
+                </p>
+                <p>Shiva devotees visit the temple throughout the year. Navaratri and Maha Shivaratri along with other
+                  Hindu festivals are celebrated with much fanfare. There are many famous tourist spots of Mahabaleshwar
+                  in the vicinity of the temple which can be visited on the same day.</p>
+              </div>
+              <p><a href="#" class="btn btn-primary read-more-btn">Read more</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Entry 5 -->
+        <div class="col-md-4 d-flex ftco-animate">
+          <div class="blog-entry">
+            <a href="blog-single.html" class="block-20"
+              style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/d9/ab/25/lrm-export-134359847325165.jpg?w=900&h=500&s=1');"></a>
+            <div class="text">
+              <div class="d-flex align-items-center mb-4 topp">
+                <div class="one">
+                  <span class="day">5</span>
+                </div>
+                <div class="two">
+                  <span class="yr">Mahabaleshwar</span>
+                  <span class="mos">Maharashtra</span>
+                </div>
+              </div>
+              <h3 class="heading"><a href="#">Kate's Point</a></h3>
+              <p class="short-desc">Kate's Point, also known as echoed point, is a popular viewpoint in Panchgani,
+                Maharashtra, offering panoramic views of the Krishna Valley and the Dhom Dam. It's named after the
+                daughter of Sir John Malcolm</p>
+              <div class="full-desc" style="display: none;">
+                <p>a former British Governor. The site is known for its stunning scenery, including the river winding
+                  through the valley, misty hills, and dense forests. </p>
+
+                <p>Most comfortable to visit between October and April.</p>
+                <p>Key Features:
+                  Panoramic Views:
+                  Visitors can enjoy a 270-degree view of Mahabaleshwar and Panchgani, including the Krishna River,
+                  mountains, and valleys. </p>
+                <p>Proximity to Other Points:
+                  It's close to Echo Point and Needle Hole Point, which offer similar breathtaking views.</p>
+                <p>Tranquility:
+                  The serene atmosphere and fresh mountain air make it a popular spot for nature lovers and those
+                  seeking a peaceful escape. </p>
+                <p>Photography Opportunities:
+                  The scenic beauty and unique rock formations, like the one resembling an elephant's head, make it a
+                  great location for photography.</p>
+              </div>
+              <p><a href="#" class="btn btn-primary read-more-btn">Read more</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Entry 6 -->
+        <div class="col-md-4 d-flex ftco-animate">
+          <div class="blog-entry">
+            <a href="blog-single.html" class="block-20"
+              style="background-image: url('https://www.touristplaces.net.in/images/pp/7/p142754.jpg');"></a>
+            <div class="text">
+              <div class="d-flex align-items-center mb-4 topp">
+                <div class="one">
+                  <span class="day">6</span>
+                </div>
+                <div class="two">
+                  <span class="yr">Mahabaleshwar</span>
+                  <span class="mos">Maharashtra</span>
+                </div>
+              </div>
+              <h3 class="heading"><a href="#">Lingmala Waterfall</a></h3>
+              <p class="short-desc">Lingmala Waterfall is a popular tourist destination located near Mahabaleshwar in
+                Maharashtra, India. It's known for its scenic beauty, lush greenery, and the cascading water of the
+                Venna River. </p>
+              <div class="full-desc" style="display: none;">
+                <p> The waterfall is situated amidst the Sahyadri mountain range and is easily accessible via a
+                  well-marked trail from the Lingmala Waterfall viewpoint.
+                  Key Features:</p>
+
+                <p>Location:
+                  Situated between Mahabaleshwar and Pune, near the Lingmala Forest Bungalow, it's easily accessible
+                  from Mahabaleshwar. </p>
+                <p>Two Waterfalls:
+                  The Venna River forms two waterfalls, a main one and a mini one, both of which are popular with
+                  visitors. </p>
+                <p>Accessibility:
+                  A well-marked trail leads from the Lingmala Waterfall viewpoint, making it accessible for both casual
+                  tourists and nature enthusiasts. </p>
+                <p>Best Time to Visit:
+                  The best time to visit is during the monsoon season (July to October) when the waterfall is at its
+                  peak flow and the scenery is most beautiful. </p>
+                <p>Nearby Attractions:
+                  Lingmala Waterfall is close to other attractions in Mahabaleshwar, such as Venna Lake and various
+                  viewpoints. </p>
+              </div>
+              <p><a href="#" class="btn btn-primary read-more-btn">Read more</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row d-flex">
+        <!-- Blog Entry 1 -->
+        <div class="col-md-4 d-flex ftco-animate">
+          <div class="blog-entry justify-content-end">
+            <a href="blog-single.html" class="block-20"
+              style="background-image: url('https://www.trawell.in/admin/images/upload/162482846Mahabaleshwar_Elephants_Head_Point-Main.jpg');"></a>
+            <div class="text">
+              <div class="d-flex align-items-center mb-4 topp">
+                <div class="one">
+                  <span class="day">7</span>
+                </div>
+                <div class="two">
+                  <span class="yr">Mahabaleshwar</span>
+                  <span class="mos">Maharashtra</span>
+                </div>
+              </div>
+              <h3 class="heading"><a href="#">Elephant's Head Point</a></h3>
+              <p class="short-desc">Elephant's Head Point, also known as Needle's Point, is a popular viewpoint in
+                Mahabaleshwar, Maharashtra. It gets its name from the unique rock formation that resembles an elephant's
+                head and trunk.</p>
+              <div class="full-desc" style="display: none;">
+                <p>The point offers stunning panoramic views of the Sahyadri mountain ranges and the valley below,
+                  making it a favorite spot for nature lovers and photographers. </p>
+
+                <p>Key Features:
+                  Rock Formation: The most prominent feature is the rock formation that looks like an elephant's head
+                  and trunk. </p>
+                <p>Panoramic Views: The viewpoint provides breathtaking views of the surrounding valleys and the
+                  Sahyadri mountain range. </p>
+                <p>Ideal for: Nature lovers, photographers, and those seeking a tranquil spot away from the city. </p>
+                <li>Location: It's located beyond Lodwick Point, towards the end of the hill. </li>
+                <li>Activities: Enjoy the scenery, take photos, and have a picnic. </li>
+                <li>Timings: Open from 6 AM to 6 PM. </li>
+                <p>ELEPHANT'S HEAD POINT (2025) All You Need to Know BEFORE You ...
+                  Elephant's Head Point is a great place to visit for a peaceful and scenic experience in Mahabaleshwar.
+                </p>
+              </div>
+              <p><a href="#" class="btn btn-primary read-more-btn">Read more</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Entry 2 -->
+        <div class="col-md-4 d-flex ftco-animate">
+          <div class="blog-entry justify-content-end">
+            <a href="blog-single.html" class="block-20"
+              style="background-image: url('https://mahabaleshwartourism.in/images/places-to-visit/headers/wilson-point-sunrise-point-mahabaleshwar-tourism-entry-fee-timings-holidays-reviews-header.jpg');"></a>
+            <div class="text">
+              <div class="d-flex align-items-center mb-4 topp">
+                <div class="one">
+                  <span class="day">8</span>
+                </div>
+                <div class="two">
+                  <span class="yr">Mahabaleshwar</span>
+                  <span class="mos">Maharashtra</span>
+                </div>
+              </div>
+              <h3 class="heading"><a href="#">Wilson Point</a></h3>
+              <p class="short-desc">Wilson Point, also known as Sunrise Point, is the highest point in Mahabaleshwar,
+                offering panoramic views and a popular spot for watching the sunrise. It features three watchtowers on a
+                vast plateau, </p>
+              <div class="full-desc" style="display: none;">
+                <p> providing a 360-degree view of the surrounding landscape. The point is named after Sir Leslie
+                  Wilson, the Governor of Bombay from 1923 to 1926. </p>
+                <ul>
+                  <li>Highest Point:
+                    Wilson Point stands at an altitude of 1,439 meters (4,721 feet).</li>
+                  <li>Watchtowers:
+                    It boasts three viewing platforms on a large plateau, allowing visitors to choose their vantage
+                    point.</li>
+                  <li>Sunrise Views:
+                    The point is renowned for its spectacular sunrise views, making it a must-visit for early risers.
+                  </li>
+                  <li>Panoramic Vistas:
+                    Besides sunrise, it offers stunning views of the valleys, hills, and surrounding areas of
+                    Mahabaleshwar.</li>
+                  <li>Accessibility: Easily reachable by road, either by car or by taking a pleasant walk through the
+                    scenic route. </li>
+                  <li>Best Time to Visit: Early mornings are ideal to witness the sunrise. </li>
+
+                </ul>
+                <p>Perfect for nature lovers and photographers throughout the year.</p>
+              </div>
+              <p><a href="#" class="btn btn-primary read-more-btn">Read more</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Entry 3 -->
+        <div class="col-md-4 d-flex ftco-animate">
+          <div class="blog-entry">
+            <a href="blog-single.html" class="block-20"
+              style="background-image: url('https://www.tripplatform.com/blog/wp-content/uploads/2016/10/Dhobi-Waterfalls-Mahabaleshwar.jpg');"></a>
+            <div class="text">
+              <div class="d-flex align-items-center mb-4 topp">
+                <div class="one">
+                  <span class="day">9</span>
+                </div>
+                <div class="two">
+                  <span class="yr">Mahabaleshwar</span>
+                  <span class="mos">Maharashtra</span>
+                </div>
+              </div>
+              <h3 class="heading"><a href="#">Dhobi Waterfall</a></h3>
+              <p class="short-desc">Dhobi Waterfall is a scenic waterfall located in Mahabaleshwar, Maharashtra, India.
+                It's a popular tourist spot known for its natural beauty and tranquil environment. The waterfall is
+                situated on the route</p>
+              <div class="full-desc" style="display: none;">
+                <p>connecting Lodwick Point and Elphinston Point and flows into the Koyna River. </p>
+                <li>Location: Situated on the Old Mahabaleshwar-Petit Road, about 3 km from the main Mahabaleshwar town.
+                </li>
+                <li>Surroundings: Enclosed by lush greenery, rocks, and trees, making it a great spot for nature lovers
+                  and photographers. </li>
+                <li>Best time to visit: The monsoon season (July to December) is considered the best time to witness the
+                  waterfall in its full glory, with abundant water flow and a refreshing mist. </li>
+                <li>Activities: Popular for picnics, nature walks, and photography. You can also enjoy the views from
+                  Elphinston Point. </li>
+                <li>Accessibility: Easily accessible by road and a short trek through a forest trail.</li>
+                <li>No entry fee: There is no entry fee to visit the waterfall, according to Mahabaleshwar Tourism.</li>
+              </div>
+              <p><a href="#" class="btn btn-primary read-more-btn">Read more</a></p>
+            </div>
+          </div>
+        </div>
+
+
+
+        <div class="row mt-5">
+          <div class="col text-center">
+            <div class="block-27">
+              <ul>
+                <li><a href="#">&lt;</a></li>
+                <li class="active"><span>1</span></li>
+                <li><a href="#">2</a></li>
+                <li><a href="#">3</a></li>
+                <li><a href="#">4</a></li>
+                <li><a href="#">5</a></li>
+                <li><a href="#">&gt;</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="ftco-intro ftco-section ftco-no-pt">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-12 text-center">
+          <div class="img" style="background-image: url(images/bg_2.jpg);">
+            <div class="overlay"></div>
+            <h2>We Are Pacific A Travel Agency</h2>
+            <p>We can manage your dream building A small river named Duden flows by their place</p>
+            <p class="mb-0"><a href="#" class="btn btn-primary px-4 py-3">Ask For A Quote</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ftco-footer bg-bottom ftco-no-pt" style="background-image: url(images/bg_3.jpg);">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-md pt-5">
+          <div class="ftco-footer-widget pt-md-5 mb-4">
+            <h2 class="ftco-heading-2">About</h2>
+            <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the
+              blind texts.</p>
+            <ul class="ftco-footer-social list-unstyled float-md-left float-lft">
+              <li class="ftco-animate"><a href="#"><span class="fa fa-twitter"></span></a></li>
+              <li class="ftco-animate"><a href="#"><span class="fa fa-facebook"></span></a></li>
+              <li class="ftco-animate"><a href="#"><span class="fa fa-instagram"></span></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md pt-5 border-left">
+          <div class="ftco-footer-widget pt-md-5 mb-4 ml-md-5">
+            <h2 class="ftco-heading-2">Infromation</h2>
+            <ul class="list-unstyled">
+              <li><a href="#" class="py-2 d-block">Online Enquiry</a></li>
+              <li><a href="#" class="py-2 d-block">General Enquiries</a></li>
+              <li><a href="#" class="py-2 d-block">Booking Conditions</a></li>
+              <li><a href="#" class="py-2 d-block">Privacy and Policy</a></li>
+              <li><a href="#" class="py-2 d-block">Refund Policy</a></li>
+              <li><a href="#" class="py-2 d-block">Call Us</a></li>
+            </ul>
+          </div>
+        </div>
+         <div class="col-md pt-5 border-left">
+          <div class="ftco-footer-widget pt-md-5 mb-4">
+            <h2 class="ftco-heading-2">Pages</h2>
+            <ul class="list-unstyled">
+              <li><a href="index.html" class="py-2 d-block">Home</a></li>
+              <li><a href="about.html" class="py-2 d-block">About</a></li>
+              <li><a href="tour Package.html" class="py-2 d-block">Tour Package</a></li>
+              
+              <li><a href="blog.html" class="py-2 d-block">Blog</a></li>
+              <li><a href="contact.html" class="py-2 d-block">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md pt-5 border-left">
+          <div class="ftco-footer-widget pt-md-5 mb-4">
+            <h2 class="ftco-heading-2">Have a Questions?</h2>
+            <div class="block-23 mb-3">
+              <ul>
+                <li><span class="icon fa fa-map-marker"></span><span class="text">Mahabaleshwar</span></li>
+                <li><a href="#"><span class="icon fa fa-phone"></span><span class="text">+9763177055/  9763688599/9004776037</span></a></li>
+                <li><a href="#"><span class="icon fa fa-paper-plane"></span><span
+                      class="text">  intercitycabtaxi@gmail.com</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12 text-center">
+
+          <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+             &copy;
+            <script>document.write(new Date().getFullYear());</script> Mahabaleshwar Tour & Travel All rights reserved
+            Design by
+            <a href="https://absoftwaresolution.co.in/" target="_blank">AB software Solution</a>
+            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- loader -->
+  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
+      <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
+      <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
+        stroke="#F96D00" />
+    </svg></div>
+
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/jquery-migrate-3.0.1.min.js"></script>
+  <script src="js/popper.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script src="js/jquery.easing.1.3.js"></script>
+  <script src="js/jquery.waypoints.min.js"></script>
+  <script src="js/jquery.stellar.min.js"></script>
+  <script src="js/owl.carousel.min.js"></script>
+  <script src="js/jquery.magnific-popup.min.js"></script>
+  <script src="js/jquery.animateNumber.min.js"></script>
+  <script src="js/bootstrap-datepicker.js"></script>
+  <script src="js/scrollax.min.js"></script>
+  <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+  <script src="js/google-map.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+
+</html>

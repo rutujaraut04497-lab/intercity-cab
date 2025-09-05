@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>InterCity Cab Taxi</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Arizonia&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="css/animate.css">
+
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+
+    <link rel="stylesheet" href="css/bootstrap-datepicker.css">
+    <link rel="stylesheet" href="css/jquery.timepicker.css">
+
+
+    <link rel="stylesheet" href="css/flaticon.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+    /* Base Styles */
+    .image-grid-section {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+        line-height: 1.6;
+        padding: 20px 0;
+        background-color: #f9f9f9;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 20px 0;
+        border-bottom: 2px solid #e1e1e1;
+    }
+
+    .section-header h1 {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .section-header h5 {
+        font-size: 1.2rem;
+        color: #7f8c8d;
+        font-weight: normal;
+    }
+
+    /* Temple Card Styles */
+    .temple-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        margin-bottom: 40px;
+        transition: transform 0.3s ease;
+    }
+
+    .temple-card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Image Grid Styles */
+    .image-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 200px);
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .grid-item {
+        position: relative;
+        background-size: cover;
+        background-position: center;
+        border-radius: 4px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .grid-item:hover {
+        transform: scale(1.02);
+    }
+
+    .grid-item.large {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    .image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.2);
+        transition: background 0.3s ease;
+    }
+
+    .grid-item:hover .image-overlay {
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+    /* Temple Info Styles */
+    .temple-info {
+        padding: 25px;
+    }
+
+    .info-content h2 {
+        font-size: 1.8rem;
+        color: #2c3e50;
+        margin-bottom: 15px;
+    }
+
+    .divider {
+        height: 3px;
+        width: 60px;
+        background: #e74c3c;
+        margin-bottom: 20px;
+    }
+
+    .temple-info ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .temple-info li {
+        margin-bottom: 12px;
+        padding-left: 30px;
+        position: relative;
+    }
+
+    .temple-info li i {
+        position: absolute;
+        left: 0;
+        top: 3px;
+        color: #e74c3c;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+        .image-grid {
+            grid-template-rows: repeat(2, 150px);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .image-grid {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 200px 150px 150px;
+        }
+
+        .grid-item.large {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .section-header h1 {
+            font-size: 2rem;
+        }
+
+        .info-content h2 {
+            font-size: 1.5rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .image-grid {
+            grid-template-columns: 1fr;
+            grid-template-rows: repeat(5, 150px);
+        }
+
+        .grid-item.large {
+            grid-column: span 1;
+        }
+
+        .temple-info {
+            padding: 15px;
+        }
+    }
+</style>
+
+<!-- Rest of your HTML content remains the same -->
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Intercity<span> Cab Taxi</span></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+                aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="oi oi-menu"></span> Menu
+            </button>
+
+            <div class="collapse navbar-collapse" id="ftco-nav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item "><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item active"><a href="tour Package.html" class="nav-link">Tour Package</a></li>
+                    <!--<li class="nav-item"><a href="hotel.html" class="nav-link">Hotel</a></li>-->
+                    <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- END nav -->
+    <section class="hero-wrap hero-wrap-2 js-fullheight"
+        style="background-image: url('https://images.unsplash.com/photo-1585086814044-71b3843c05e8?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row no-gutters slider-text js-fullheight align-items-end justify-content-center">
+                <div class="col-md-9 ftco-animate pb-5 text-center">
+                    <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home <i
+                                    class="fa fa-chevron-right"></i></a></span> <span>Tour No 7<i
+                                class="fa fa-chevron-right"></i></span></p>
+                    <h1 class="mb-0 bread">Tour No 7</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="image-grid-section">
+        <div class="container">
+            <div class="section-header">
+                <h1>Tour No 7</h1>
+                <h5>Time: 3hrs</h5>
+                <h1> Tapola Mini Kashmir</h1>
+            </div>
+
+            <!-- Panchganga Temple -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRq-g4qmLBGnP_b4UXPxgq0i2K5TQZv8In_uw&s');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://mahabaleshwartourism.in/images/places-to-visit/headers/tapola-mini-kashmir-tourism-entry-fee-timings-holidays-reviews-header.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuyq_OyWSlsxHf8eoX-lfir_s36IiTN_Yg_FzTR7KBSSe86wrGHEORgpUFiWR9Ae50gD4&usqp=CAU');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://mahabaleshwartourism.in/images//tourist-places/tapola-mini-kashmir-mahabaleshwar/tapola-mini-kashmir-tourism-opening-time-closing.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://mahabaleshwartourism.in/images//tourist-places/tapola-mini-kashmir-mahabaleshwar/tapola-mini-kashmir-mahabaleshwar-india-tourism-photo-gallery.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2> Tapola Mini Kashmir</h2>
+                        <div class="divider"></div>
+                        <ul><h5>🌿 What Makes Tapola Special</h5>
+                            <li><i class="fas fa-map-marker-alt"></i>Scenic Serenity: Tapola Lake is part of a 90 km-long reservoir surrounded by misty Sahyadri hills and lush greenery—evoking the tranquility of Kashmir.</li>
+                            <li><i class="fas fa-map-marker-alt"></i>Adventure & Nature: Ideal for trekking to Vasota and Jaygad forts, boating, kayaking, water scooter rides, paragliding, and swimming.</li>
+                            <li><i class="fas fa-map-marker-alt"></i>Eco-Agro Tourism: Engage with local life—camping by the lake, farm activities like strawberry picking, milking cows, or chatting with local children.</li>
+                            <li><i class="fas fa-map-marker-alt"></i>Island Romance & Camping: Small islands nearby are perfect for couples seeking tranquil strolls, picnics, or overnight camping under stars</li>
+                           
+
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+             <!-- Panchganga Temple -->
+            <div class="temple-card">
+                <div class="image-grid">
+                    <div class="grid-item large"
+                        style="background-image: url('https://media1.thrillophilia.com/filestore/4rxwb0fm5uzgjkfydkzcj4wc6li1_sg0sp8vfz5ee8czrngamnaleowhi_1589290033_hero-1.jpg?h=650&w=576');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://www.seawatersports.com/images/places/tapola-in-maharashtra.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://www.tapolatourism.in/images/Kayaking%20Tapola%20Eco%20%26%20Agro%20Tourism.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://imgstaticcontent.lbb.in/lbbnew/wp-content/uploads/2017/09/14125852/14092017_Tapola_02.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="grid-item"
+                        style="background-image: url('https://mahabaleshwartourism.in/images//tourist-places/tapola-mini-kashmir-mahabaleshwar/tapola-mini-kashmir-mahabaleshwar-india-tourism-photo-gallery.jpg');">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="temple-info">
+                    <div class="info-content">
+                        <h2>  Water Sports</h2>
+                        <div class="divider"></div>
+                        <ul><h5>🌊 Water Sports in Tapola (Mini Kashmir)</h5>
+                            <li><i class="fas fa-map-marker-alt"></i>Motor/Speed Boat Rides</li>
+                            <li><i class="fas fa-map-marker-alt"></i>Kayaking:Quiet solo or tandem paddling across calm waters, guided by staff who ensure safety gear is provided</li>
+                            <li><i class="fas fa-map-marker-alt"></i>Swimming:Enjoy safe swimming zones in clean, clear lake water—life jackets provided</li>
+                            <li><i class="fas fa-map-marker-alt"></i>Water Scooter/Jet-ski:Thrilling rides available via Tapola water sports operators for those seeking adrenaline rushes</li>
+                           <h5>🙌 Why Tapola Water Sports</h5>
+                            <li><i class="fas fa-map-marker-alt"></i>Offers a peaceful lakeside setting unlike busier hill stations—perfect for tranquil boating and nature photography</li>
+                             <li><i class="fas fa-map-marker-alt"></i>A range of water sports be it relaxed or adventurous, options for all ages</li>
+                              <li><i class="fas fa-map-marker-alt"></i>A blend of rural charm, strawberry farms, tame trekking, and island vistas—ideal for a refreshing break</li>
+
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </section>
+
+   
+
+
+    <footer class="ftco-footer bg-bottom ftco-no-pt" style="background-image: url(images/bg_3.jpg);">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md pt-5">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">About</h2>
+                        <p>Discover Your Favorite Place with Us</p>
+                        <ul class="ftco-footer-social list-unstyled float-md-left float-lft">
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-twitter"></span></a></li>
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-facebook"></span></a></li>
+                            <li class="ftco-animate"><a href="#"><span class="fa fa-instagram"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5 border-left">
+                    <div class="ftco-footer-widget pt-md-5 mb-4 ml-md-5">
+                        <h2 class="ftco-heading-2">Infromation</h2>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="py-2 d-block">Online Enquiry</a></li>
+                            <li><a href="#" class="py-2 d-block">General Enquiries</a></li>
+                            <li><a href="#" class="py-2 d-block">Booking Conditions</a></li>
+                            <li><a href="#" class="py-2 d-block">Privacy and Policy</a></li>
+                            <li><a href="#" class="py-2 d-block">Refund Policy</a></li>
+                            <li><a href="#" class="py-2 d-block">Call Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5 border-left">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">Pages</h2>
+                        <ul class="list-unstyled">
+                            <li><a href="index.html" class="py-2 d-block">Home</a></li>
+                            <li><a href="about.html" class="py-2 d-block">About</a></li>
+                            <li><a href="tour Package.html" class="py-2 d-block">Tour Package</a></li>
+
+                            <li><a href="blog.html" class="py-2 d-block">Blog</a></li>
+                            <li><a href="contact.html" class="py-2 d-block">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md pt-5 border-left">
+                    <div class="ftco-footer-widget pt-md-5 mb-4">
+                        <h2 class="ftco-heading-2">Have a Questions?</h2>
+                        <div class="block-23 mb-3">
+                            <ul>
+                                <li><span class="icon fa fa-map-marker"></span><span class="text">Mahabaleshwar</span>
+                                </li>
+                                <li><a href="#"><span class="icon fa fa-phone"></span><span class="text">+9763177055/
+                                            9763688599/9004776037</span></a></li>
+                                <li><a href="#"><span class="icon fa fa-paper-plane"></span><span class="text">
+                                            intercitycabtaxi@gmail.com</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 text-center">
+
+                    <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                        &copy;
+                        <script>document.write(new Date().getFullYear());</script> Mahabaleshwar Tour & Travel All
+                        rights reserved
+                        Design by
+                        <a href="https://absoftwaresolution.co.in/" target="_blank">AB software Solution</a>
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- loader -->
+    <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
+            <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
+            <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
+                stroke="#F96D00" />
+        </svg></div>
+
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/jquery.animateNumber.min.js"></script>
+    <script src="js/bootstrap-datepicker.js"></script>
+    <script src="js/scrollax.min.js"></script>
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+    <script src="js/google-map.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
